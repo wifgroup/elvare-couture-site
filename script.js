@@ -1,0 +1,16 @@
+const stories={
+  heirloom:{code:'EV–CH01–01 / THE FIRST HEIRLOOM',title:'The Heirloom Lehenga',story:'Some clothes are worn once. Some are kept close enough to be worn again, years later, when the story has changed but the feeling remains. The Heirloom Lehenga begins with that second life in mind: a quiet ivory ground, a border that recalls old architectural gardens, and handwork placed so the cloth can still breathe.',details:'Ivory silk · zardozi and resham · made to measure · Chapter I'},
+  saree:{code:'EV–CH01–02 / THE FIRST HEIRLOOM',title:'The Heritage Saree',story:'The saree is a line that never really ends. It moves with the person who wears it, carrying the ceremony in its folds. This piece takes the idea of a traditional border and lets it wander—sculpted in silk thread, interrupted by small antique-gold marks, finished by hand at the edge.',details:'Pure silk · sculpted resham · antique-gold edge · Chapter I'},
+  jacket:{code:'EV–CH01–03 / THE FIRST HEIRLOOM',title:'The Art Jacket',story:'A jacket for the moment before the room notices. Cut with a clean contemporary shoulder and lined in silk, its surface holds a garden that is neither historical nor entirely imagined. The embroidery is dimensional by design: a small landscape made to be discovered at close distance.',details:'Velvet · dimensional hand embroidery · silk lining · Chapter I'}
+};
+const modal=document.querySelector('.story-modal');
+document.querySelectorAll('.story-button').forEach(button=>button.addEventListener('click',e=>{if(e.currentTarget.tagName==='A')return;const data=stories[e.currentTarget.closest('.product-card').dataset.product];document.querySelector('.modal-code').textContent=data.code;document.querySelector('.modal-title').textContent=data.title;document.querySelector('.modal-story').textContent=data.story;document.querySelector('.modal-details').textContent=data.details;modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden'}));
+function closeModal(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow=''}
+document.querySelector('.modal-close').addEventListener('click',closeModal);document.querySelector('.modal-backdrop').addEventListener('click',closeModal);document.addEventListener('keydown',e=>e.key==='Escape'&&closeModal());
+const menuToggle=document.querySelector('.menu-toggle');
+const siteNav=document.querySelector('.site-nav');
+menuToggle?.addEventListener('click',()=>{siteNav.classList.toggle('is-open');menuToggle.classList.toggle('is-open')});
+siteNav?.querySelectorAll('a').forEach(link=>link.addEventListener('click',()=>{siteNav.classList.remove('is-open');menuToggle?.classList.remove('is-open')}));
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+window.addEventListener('mousemove',e=>{document.querySelector('.cursor-glow').style.transform=`translate(${e.clientX-120}px,${e.clientY-120}px)`});
+window.addEventListener('scroll',()=>{document.querySelectorAll('.parallax').forEach(el=>{el.style.transform=`translateY(${window.scrollY*el.dataset.speed}px)`})});
